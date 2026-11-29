@@ -15,6 +15,6 @@ next_action: verify_local_packages_and_consumer_parity
 blockers:
   - local_package_validation_pending
   - data_classification_and_network_egress_not_assessed
-  - choose_license_before_distribution
+  - verify_third_party_rights_and_release_approval
   - real_environment_e2e_not_run
   - independent_review_pending

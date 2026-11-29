@@ -29,3 +29,7 @@ Testy offline po ustawieniu `PYTHONPATH=src`: `python -m unittest discover -s te
 Niezależny moduł generuje Float PCM z indeksowaniem absolutnym, stałomocowym przejściem kanałów i trybem ciszy. Zobacz [stereo](docs/stereo.md). Brak odtwarzania i kalibracji akustycznej.
 
 Python: `python -m pip install .`. JVM: JDK 17, Gradle 9.6.0, `gradle test jar publishMavenJavaPublicationToBuildRepository`. Artefakt lokalny: `org.matpomgit:lib-audio-stereo:0.1.0`. Żadna dystrybucja zdalna nie jest skonfigurowana.
+
+## Licencja
+
+Kod własny i własna dokumentacja: [Apache-2.0](LICENSE). Materiały migracyjne zachowują [licencję źródłową](migration/arc-adhd/LICENSE), a materiały zewnętrzne własne warunki. Licencja nie oznacza zatwierdzonego wydania.
