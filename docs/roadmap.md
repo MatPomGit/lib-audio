@@ -12,23 +12,16 @@ Dotychczas potwierdzono wyłącznie jednostkowe działanie `AudioChunk` w izolow
 
 ## Najbliższe pakiety prac
 
-**Wersja planu:** 1.0.0 · **Data:** 2026-12-03 · **Priorytet:** P1 (kolejny etap po P0)
-**Szacunek:** 2–3 PR do odbioru zaplanowanego zakresu. To liczba pakietów pracy, nie procent gotowości ani gwarancja wydania.
+**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P0 (stereo JVM); Python PCM warunkowo
 
-### Punkt wyjścia
+### Stan i dowody
 
-0.1.0: Pythonowy `AudioChunk` PCM16 offline oraz osobny Kotlinowy `EngineeringStereoSignal`. Akwizycja i funkcje mowy są planowane.
+Wariant bilateralny `app-regulation-mobile` korzysta z JAR `lib-audio-stereo` przypiętego do `2d2f9c794ac2393f698ad88ba26a89e7e1d3e6a3`; [CI odbiorcy](https://github.com/MatPomGit/app-regulation-mobile/actions/runs/46293574242) jest zielone. To nie jest pomiar fizycznego toru audio.
 
-Wersja źródłowa zapisana w metadanych: `0.1.0`.
+### Następny pakiet prac
 
-Źródła: [main b7fbeb47a8](https://github.com/MatPomGit/lib-audio/commit/b7fbeb47a89bb84e3adc84b0d18400159ba99c12) · [README](https://github.com/MatPomGit/lib-audio/blob/b7fbeb47a89bb84e3adc84b0d18400159ba99c12/README.md) · [PROJECT_STATE.yaml](https://github.com/MatPomGit/lib-audio/blob/b7fbeb47a89bb84e3adc84b0d18400159ba99c12/PROJECT_STATE.yaml) · [kod](https://github.com/MatPomGit/lib-audio/blob/b7fbeb47a89bb84e3adc84b0d18400159ba99c12/src/lib_audio/capture/pcm.py).
+Utrwalić pin i regresję generatora JVM u odbiorcy: kolejność kanałów, długość bufora, zgodność fragmentów i całego przebiegu. Odbiór Pythonowego `AudioChunk` prowadzić osobno. Mikrofon, VAD, ASR i TTS nie są bramką Androida.
 
-### Kolejność realizacji
+### Kryterium odbioru
 
-1. **Pierwsze zadanie.** Oddzielnie zbudować wheel i JAR, odtworzyć testy PCM16 i stereo. Sprawdzić czas bloku, kolejność i liczbę kanałów, długość bufora oraz zgodność renderowania całego przebiegu i fragmentów.
-2. **Weryfikacja.** Dodać udokumentowany przykład offline z syntetycznym WAV albo jednym dotychczasowym odbiorcą. Opisać, co rzeczywiście współdzielą ścieżki Python i Kotlin; nie zakładać identycznych API.
-3. **Odbiór i dalszy zakres.** Dopiero po tym wybrać jeden lokalny adapter. VAD, ASR i TTS tylko po potwierdzeniu potrzeby i zasad obsługi danych; brak automatycznego wysyłania nagrań.
-
-### Kryterium zamknięcia
-
-Pakiet albo minimalny przepływ offline zweryfikowany poza checkoutem, udokumentowane testy na docelowym SHA i jeden opisany przypadek użycia. Walidacja urządzenia wyłącznie tam, gdzie jest wymagana przez zakres. Stabilne wydanie wymaga dodatkowo niezależnej recenzji, licencji, zgodności kontraktu, autoryzacji oraz testu instalacji wydanego artefaktu.
+Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
